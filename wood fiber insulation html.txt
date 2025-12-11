@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wood Fiber Insulation Infographic</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN for visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .card {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-7xl mx-auto space-y-12">
+        <!-- Header -->
+        <header class="text-center py-6 bg-white rounded-xl card">
+            <h1 class="text-4xl font-extrabold text-green-700">Wood Fiber Insulation: Data Infographic</h1>
+            <p class="text-xl text-gray-500 mt-2">Analysis of 18 High-Performance Products</p>
+        </header>
+
+        <!-- Key Metrics Section -->
+        <section class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <!-- Total Products -->
+            <div class="bg-green-600 text-white p-6 rounded-xl card text-center">
+                <p class="text-5xl font-bold">18</p>
+                <p class="text-lg mt-2 font-semibold">Products Analyzed</p>
+            </div>
+            <!-- Average Density -->
+            <div class="bg-white p-6 rounded-xl card text-center border-t-4 border-green-500">
+                <p class="text-5xl font-bold text-gray-800">169</p>
+                <p class="text-lg mt-2 text-gray-600 font-semibold">Avg. Density (kg/m³)</p>
+            </div>
+            <!-- Dominant Form Factor -->
+            <div class="bg-white p-6 rounded-xl card text-center border-t-4 border-green-500">
+                <p class="text-5xl font-bold text-gray-800">Board</p>
+                <p class="text-lg mt-2 text-gray-600 font-semibold">Dominant Form Factor</p>
+            </div>
+            <!-- Max Service Life -->
+            <div class="bg-white p-6 rounded-xl card text-center border-t-4 border-green-500">
+                <p class="text-5xl font-bold text-gray-800">75</p>
+                <p class="text-lg mt-2 text-gray-600 font-semibold">Max Service Life (Years)</p>
+            </div>
+        </section>
+
+        <!-- Visualization Section -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+            <!-- Chart 1: Form Factor Breakdown (Pie Chart) -->
+            <div class="lg:col-span-1 bg-white p-6 rounded-xl card">
+                <h2 class="text-xl font-bold mb-4 text-gray-700 border-b pb-2">Product Type Breakdown</h2>
+                <canvas id="formFactorChart"></canvas>
+                <p class="text-sm text-center text-gray-500 mt-4">
+                    Rigid Boards dominate the market, favored for structural applications.
+                </p>
+            </div>
+
+            <!-- Chart 2: Additive Frequency (Bar Chart) -->
+            <div class="lg:col-span-2 bg-white p-6 rounded-xl card">
+                <h2 class="text-xl font-bold mb-4 text-gray-700 border-b pb-2">Key Additive Frequency</h2>
+                <canvas id="additiveChart"></canvas>
+                <p class="text-sm text-center text-gray-500 mt-4">
+                    Paraffin/Wax is the most used additive for essential water repellency.
+                </p>
+            </div>
+        </section>
+
+        <!-- Density Distribution Table & Narrative -->
+        <section class="bg-white p-6 rounded-xl card">
+            <h2 class="text-2xl font-bold text-green-700 mb-4 border-b pb-2">Density Distribution (kg/m³)</h2>
+            <p class="text-gray-600 mb-6">
+                Density is the critical factor impacting thermal and acoustic performance. The range is highly variable, 
+                from light loose-fill (e.g., 35 kg/m³) to high-density structural/cement-bonded boards (up to 550 kg/m³).
+            </p>
+
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Product Name</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Density (kg/m³)</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Key Additives</th>
+                        </tr>
+                    </thead>
+                    <tbody id="densityTableBody" class="bg-white divide-y divide-gray-200">
+                        <!-- Table rows populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-sm text-gray-500 py-4">
+            Data compiled from Wood Fiber Insulation Analysis Report. | Compliance: EN 15804 standards are highly prevalent.
+        </footer>
+    </div>
+
+    <script>
+        // Data derived from the Analysis Report
+        const productsData = [
+            { name: 'Heraklith A2-M', density: 550.00, type: 'Board', additives: 'Cement' },
+            { name: 'Agepan', density: 464.20, type: 'Board', additives: 'PMDI Glue, Paraffin' },
+            { name: 'Cellulosic Fiberboard', density: 239.46, type: 'Board', additives: 'Starch, Wax' },
+            { name: 'SteicoWet', density: 237.84, type: 'Board', additives: 'Adhesives, Water' },
+            { name: 'GUTEX (013)', density: 173.00, type: 'Board', additives: 'PUR-resin, Paraffin' },
+            { name: 'GUTEX (008)', density: 167.00, type: 'Board', additives: 'PUR-resin, Paraffin' },
+            { name: 'Multitherm', density: 160.00, type: 'Board', additives: 'Building agent' },
+            { name: 'Steicotherm', density: 160.00, type: 'Board', additives: 'Additives' },
+            { name: 'Fibertherm', density: 157.49, type: 'Board', additives: 'Polyurethane, Paraffin' },
+            { name: 'Steicoduo Dry/Special', density: 140.00, type: 'Board', additives: 'Adhesives, Water' },
+            { name: 'Pavawall Smart', density: 115.00, type: 'Board', additives: 'PMDI resin, Paraffin' },
+            { name: 'Hunton Nativo', density: 50.00, type: 'Board', additives: 'Ammonium salts, PE/PP fiber' },
+            { name: 'Steicoflex', density: 50.00, type: 'Board', additives: 'Bi-component fibres, Ammonium' },
+            { name: 'Termoträ Fire Prot.', density: 43.50, type: 'Loose-fill', additives: 'Ammonium polyphosphate' },
+            { name: 'Termoträ Original', density: 43.00, type: 'Loose-fill', additives: 'Ammonium polyphosphate' },
+            { name: 'Steicofloc / NB', density: 40.00, type: 'Loose-fill', additives: 'None listed' },
+            { name: 'Steicozell', density: 40.00, type: 'Loose-fill', additives: 'Ammonium salts, Paraffin' },
+            { name: 'GUTEX_Thermofibre', density: 35.00, type: 'Loose-fill', additives: 'Ammonium salt' },
+        ].sort((a, b) => b.density - a.density); // Sort by density descending
+
+        const formFactorData = {
+            labels: ['Board (72%)', 'Loose-fill (28%)'],
+            counts: [13, 5],
+            colors: ['#10B981', '#3B82F6']
+        };
+
+        const additiveData = {
+            labels: ['Paraffin / Wax', 'Ammonium Salts', 'Resin / Glue (PMDI)', 'Poly/Plastic Fiber', 'Cement'],
+            counts: [6, 4, 4, 2, 1],
+            colors: ['#F59E0B', '#EF4444', '#6366F1', '#14B8A6', '#4B5563']
+        };
+
+        // Function to populate the table
+        function populateDensityTable() {
+            const tbody = document.getElementById('densityTableBody');
+            productsData.forEach(p => {
+                const row = tbody.insertRow();
+                row.className = 'hover:bg-gray-50';
+                
+                const densityClass = p.density > 200 ? 'font-bold text-red-600' : (p.density < 50 ? 'font-medium text-blue-600' : 'text-gray-800');
+
+                row.innerHTML = `
+                    <td class="px-6 py-3 whitespace-nowrap text-sm font-medium text-gray-900">${p.name}</td>
+                    <td class="px-6 py-3 whitespace-nowrap text-sm ${densityClass}">${p.density.toFixed(2)}</td>
+                    <td class="px-6 py-3 whitespace-nowrap text-xs">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${p.type === 'Board' ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800'}">
+                            ${p.type}
+                        </span>
+                    </td>
+                    <td class="px-6 py-3 whitespace-wrap text-sm text-gray-500">${p.additives}</td>
+                `;
+            });
+        }
+
+        // Function to create Chart.js visualizations
+        function createCharts() {
+            // --- Pie Chart: Form Factor Breakdown ---
+            new Chart(document.getElementById('formFactorChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: formFactorData.labels,
+                    datasets: [{
+                        data: formFactorData.counts,
+                        backgroundColor: formFactorData.colors,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        },
+                        title: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            // --- Bar Chart: Additive Frequency ---
+            new Chart(document.getElementById('additiveChart'), {
+                type: 'bar',
+                data: {
+                    labels: additiveData.labels,
+                    datasets: [{
+                        label: 'Product Count',
+                        data: additiveData.counts,
+                        backgroundColor: additiveData.colors,
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Number of Products'
+                            },
+                            ticks: {
+                                stepSize: 1
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Additive Type'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            populateDensityTable();
+            createCharts();
+        };
+    </script>
+</body>
+</html>
